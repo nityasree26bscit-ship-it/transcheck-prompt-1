@@ -1,0 +1,18 @@
+{
+  "name": "Transcheck — Public Document Translation Checklists",
+  "short_name": "Transcheck",
+  "description": "Modern, simple checklists for public document translations.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7FB",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
