@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcheck — User Profile</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">User Profile</span>
+          </div>
+        </div>
+
+        <div class="top-actions" id="headerActions">
+          <button class="btn btn-secondary btn-sm" type="button" id="headerEditBtn">Edit Profile</button>
+          <button class="btn btn-danger-outline btn-sm" type="button" id="headerLogoutBtn">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Active Profile View -->
+      <div id="profileShell" class="profile-shell">
+        <!-- Hero Profile Card -->
+        <section class="hero" aria-label="User profile overview">
+          <div class="profile-identity">
+            <div class="avatar" id="avatarInitials" aria-hidden="true">PN</div>
+            <div>
+              <div class="hero-badges">
+                <span class="status-pill">● Active Account</span>
+                <span class="member-id" id="memberId">ID: TC-USR-1042</span>
+              </div>
+              <h1 id="displayName">Priya Nair</h1>
+              <p id="displayEmail">priya.nair@example.com</p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-light" type="button" id="editToggleBtn">Edit Profile</button>
+          </div>
+        </section>
+
+        <!-- Main Two-Column Layout -->
+        <div class="main-grid">
+          <!-- Left: Account Info OR Edit Form -->
+          <section class="card" aria-labelledby="infoHeading">
+            <div class="card-head">
+              <div>
+                <h2 id="infoHeading">Account Information &amp; Preferences</h2>
+                <p id="infoSub">Your saved contact details and default translation preferences.</p>
+              </div>
+            </div>
+
+            <!-- Read-only Info View -->
+            <div id="viewMode" class="info-grid">
+              <div class="info-item">
+                <span>Full Name</span>
+                <strong id="viewName">—</strong>
+              </div>
+              <div class="info-item">
+                <span>Email Address</span>
+                <strong id="viewEmail">—</strong>
+              </div>
+              <div class="info-item">
+                <span>Phone Number</span>
+                <strong id="viewPhone">—</strong>
+              </div>
+              <div class="info-item">
+                <span>Member Since</span>
+                <strong id="viewSince">—</strong>
+              </div>
+              <div class="info-item">
+                <span>Destination Country</span>
+                <strong id="viewCountry">—</strong>
+              </div>
+              <div class="info-item">
+                <span>Preferred App Language</span>
+                <strong id="viewLanguage">—</strong>
+              </div>
+              <div class="info-item info-wide">
+                <span>Preferred Delivery Format</span>
+                <strong id="viewDelivery">—</strong>
+              </div>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <form id="editForm" class="edit-form" hidden>
+              <div class="two-col">
+                <div class="field">
+                  <label for="inputName">Full Name</label>
+                  <input type="text" id="inputName" required />
+                </div>
+                <div class="field">
+                  <label for="inputEmail">Email Address</label>
+                  <input type="email" id="inputEmail" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="inputPhone">Phone Number</label>
+                  <input type="tel" id="inputPhone" placeholder="+1 (555) 234-5678" />
+                </div>
+                <div class="field">
+                  <label for="inputCountry">Destination Country</label>
+                  <select id="inputCountry">
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="Spain">Spain</option>
+                    <option value="United Arab Emirates">United Arab Emirates</option>
+                    <option value="Japan">Japan</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="inputLanguage">Preferred App Language</label>
+                  <select id="inputLanguage">
+                    <option value="English">English</option>
+                    <option value="Español">Español</option>
+                    <option value="Français">Français</option>
+                    <option value="Deutsch">Deutsch</option>
+                    <option value="हिन्दी">हिन्दी</option>
+                    <option value="தமிழ்">தமிழ்</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inputDelivery">Preferred Delivery Format</label>
+                  <select id="inputDelivery">
+                    <option value="Digitally Signed PDF">Digitally Signed PDF</option>
+                    <option value="Sealed Hard Copy (Mail)">Sealed Hard Copy (Mail)</option>
+                    <option value="Both PDF & Hard Copy">Both PDF &amp; Hard Copy</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right: Account Settings & Logout -->
+          <aside class="card" aria-labelledby="settingsHeading">
+            <div class="card-head">
+              <div>
+                <h2 id="settingsHeading">Account Settings</h2>
+                <p>Manage security, privacy, and session options.</p>
+              </div>
+            </div>
+
+            <div class="settings-list">
+              <label class="toggle-row">
+                <div>
+                  <strong>Email Notifications</strong>
+                  <span>Receive status updates and delivery links.</span>
+                </div>
+                <input type="checkbox" id="setEmailNotif" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Checklist Reminders</strong>
+                  <span>Alerts for incomplete required documents.</span>
+                </div>
+                <input type="checkbox" id="setReminders" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Two-Factor Security (2FA)</strong>
+                  <span>Extra sign-in protection for your account.</span>
+                </div>
+                <input type="checkbox" id="setTwoFactor" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Save Application History</strong>
+                  <span>Keep past checklists and preferences saved.</span>
+                </div>
+                <input type="checkbox" id="setHistory" />
+              </label>
+            </div>
+
+            <div class="settings-actions">
+              <button type="button" class="btn btn-secondary btn-block" id="changePwdBtn">Change Password</button>
+              <button type="button" class="btn btn-danger-outline btn-block" id="settingsLogoutBtn">Log Out of Account</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Logged Out View -->
+      <section id="loggedOutCard" class="logged-out-card" hidden>
+        <div class="lo-icon" aria-hidden="true">✓</div>
+        <h1>You Have Been Logged Out</h1>
+        <p>Your session has ended safely and your saved profile preferences remain stored in this browser.</p>
+        <button type="button" class="btn btn-primary" id="signInBackBtn">Sign Back In</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal-backdrop" id="pwdModal" role="dialog" aria-modal="true" aria-labelledby="pwdTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="pwdTitle">Change Password</h3>
+        <button type="button" class="icon-close" id="closePwdBtn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="pwdForm" class="pwd-form">
+        <div class="field">
+          <label for="curPwd">Current Password</label>
+          <input type="password" id="curPwd" required minlength="6" />
+        </div>
+        <div class="field">
+          <label for="newPwd">New Password</label>
+          <input type="password" id="newPwd" required minlength="6" />
+        </div>
+        <div class="field">
+          <label for="confirmPwd">Confirm New Password</label>
+          <input type="password" id="confirmPwd" required minlength="6" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelPwdBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logout Confirm Modal -->
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="logoutTitle">Log Out of Transcheck?</h3>
+        <button type="button" class="icon-close" id="closeLogoutBtn" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-copy">You can sign back in anytime to access your saved preferences and checklists.</p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="cancelLogoutBtn">Stay Signed In</button>
+        <button type="button" class="btn btn-danger" id="confirmLogoutBtn">Yes, Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
