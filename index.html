@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcheck — Saved Checklists</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Saved Checklists</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <span class="count-pill" id="headerSavedCount">0 saved</span>
+          <button class="btn btn-primary btn-sm" type="button" id="newChecklistBtn">+ New Checklist</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Save &amp; Resume Anytime
+          </div>
+          <h1 id="heroHeading">Save Your Document Checklists</h1>
+          <p class="hero-sub">
+            Save checklists by document category, keep every completed and pending task status intact, and return to any saved checklist whenever you are ready.
+          </p>
+        </div>
+
+        <div class="hero-stats" aria-live="polite">
+          <div class="hstat">
+            <strong id="heroSaved">0</strong>
+            <span>Saved Lists</span>
+          </div>
+          <div class="hstat">
+            <strong id="heroDone">0</strong>
+            <span>Active Done</span>
+          </div>
+          <div class="hstat">
+            <strong id="heroPending">0</strong>
+            <span>Active Pending</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Checklist Editor -->
+      <section class="workspace-card" aria-labelledby="editorHeading">
+        <div class="workspace-head">
+          <div>
+            <h2 id="editorHeading">Active Checklist</h2>
+            <p id="editorSub">Create a new checklist or open a saved one below to continue where you left off.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="saveChecklistBtn">Save Checklist</button>
+        </div>
+
+        <div class="meta-form">
+          <div class="field">
+            <label for="checklistTitle">Checklist Name</label>
+            <input type="text" id="checklistTitle" placeholder="e.g., Germany Student Visa Bundle" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="checklistCategory">Document Category</label>
+            <select id="checklistCategory">
+              <option value="Identity Documents">Identity Documents</option>
+              <option value="Civil Certificates">Civil Certificates</option>
+              <option value="Academic Records">Academic Records</option>
+              <option value="Legal & Court">Legal &amp; Court</option>
+              <option value="Employment & Financial">Employment &amp; Financial</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Checklist Progress -->
+        <div class="active-progress">
+          <div class="ap-top">
+            <span id="activeProgressLabel">0 of 0 completed (0%)</span>
+            <span id="activePendingLabel">0 pending</span>
+          </div>
+          <div class="progress-track">
+            <span class="progress-fill" id="activeProgressBar" style="width: 0%"></span>
+          </div>
+        </div>
+
+        <!-- Add Task -->
+        <form id="addTaskForm" class="add-task-form">
+          <input type="text" id="newTaskInput" placeholder="Add a document requirement or task..." maxlength="100" required />
+          <button type="submit" class="btn btn-secondary btn-sm">+ Add Task</button>
+        </form>
+
+        <!-- Active Tasks -->
+        <ul id="activeTasksList" class="tasks-list"></ul>
+      </section>
+
+      <!-- Saved Checklists Organised by Category -->
+      <section class="library-section" aria-labelledby="libraryHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="libraryHeading">Saved Checklists by Category</h2>
+            <p>Click <strong>Open</strong> on any saved checklist to restore its completed and pending tasks.</p>
+          </div>
+        </div>
+
+        <div class="cat-tabs" role="tablist" id="categoryTabs"></div>
+        <div id="savedLibrary" class="library-groups" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
